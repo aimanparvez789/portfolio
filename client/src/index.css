@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *)); /* Forces dark mode to only apply if .dark class is present, which we will never add */
+
+@theme {
+  --color-primary: #2D3748;
+  --color-secondary: #4A5568;
+  --color-accent: #FFB5A7; /* Pastel Peach/Pink */
+  --color-highlight: #A9DEF9; /* Pastel Blue */
+  --color-bg-light: #FDFBF7; /* Soft Pastel Cream */
+  --color-text-light: #2D3748;
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: var(--color-bg-light);
+    --foreground: var(--color-text-light);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/40 backdrop-blur-md border border-white/60 shadow-xl;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#A9DEF9] to-[#FFB5A7];
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-highlight);
+}
