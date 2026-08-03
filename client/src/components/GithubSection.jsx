@@ -36,17 +36,17 @@ const GithubSection = () => {
   ];
 
   return (
-    <section className="py-24 bg-gray-50/50 dark:bg-slate-900/50">
+    <section className="py-16 md:py-24 bg-gray-50/50 dark:bg-slate-900/50">
       <div className="container mx-auto px-6 md:px-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16 flex flex-col items-center"
+          className="text-center mb-12 md:mb-16 flex flex-col items-center"
         >
           <FaGithub size={48} className="mb-4 text-gray-900 dark:text-white" />
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">GitHub Activity</h2>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">GitHub Activity</h2>
           <div className="w-20 h-1.5 bg-highlight mx-auto rounded-full mb-6"></div>
           <p className="text-gray-500 max-w-2xl mx-auto">
             I love open source and consistently commit code to both personal and collaborative projects.

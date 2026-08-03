@@ -13,9 +13,9 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center pt-24 md:pt-32 pb-16 overflow-hidden"
     >
-      <div className="container mx-auto px-6 md:px-12 grid lg:grid-cols-2 gap-12 items-center">
+      <div className="container mx-auto px-6 md:px-12 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
         {/* Left Content */}
         <motion.div
@@ -33,12 +33,12 @@ const Hero = () => {
             MSc Information Technology Graduate
           </motion.div>
 
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
+          <h1 className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 mt-4">
             Hi, I'm <br />
             <span className="text-gradient">Aiman Parvez</span>
           </h1>
 
-          <h2 className="text-xl md:text-2xl font-medium text-gray-600 dark:text-gray-300 mb-6">
+          <h2 className="text-lg md:text-xl lg:text-2xl font-medium text-gray-600 dark:text-gray-300 mb-6">
             Full Stack Web Developer
           </h2>
 
@@ -46,17 +46,17 @@ const Hero = () => {
             Passionate Full Stack Developer with expertise in creating responsive, scalable, secure, and modern web applications. I enjoy building beautiful user interfaces, powerful backend systems, and user-friendly digital experiences.
           </p>
 
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-4">
             <a
               href="#projects"
-              className="flex items-center gap-2 px-6 py-3 rounded-full bg-primary dark:bg-white text-white dark:text-primary font-semibold hover:scale-105 transition-transform"
+              className="flex justify-center items-center gap-2 px-6 py-3.5 sm:py-3 rounded-full bg-primary dark:bg-white text-white dark:text-primary font-semibold hover:scale-105 transition-transform"
             >
               View Projects
               <ChevronRight size={18} />
             </a>
             <a
               href="#contact"
-              className="flex items-center gap-2 px-6 py-3 rounded-full border border-gray-300 dark:border-gray-700 hover:border-highlight dark:hover:border-highlight font-semibold hover:text-highlight transition-all"
+              className="flex justify-center items-center gap-2 px-6 py-3.5 sm:py-3 rounded-full border border-gray-300 dark:border-gray-700 hover:border-highlight dark:hover:border-highlight font-semibold hover:text-highlight transition-all"
             >
               Contact Me
               <Send size={18} />

@@ -15,16 +15,16 @@ const timeline = [
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-24 relative">
+    <section id="experience" className="py-16 md:py-24 relative">
       <div className="container mx-auto px-6 md:px-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">My Learning Journey</h2>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">My Learning Journey</h2>
           <div className="w-20 h-1.5 bg-highlight mx-auto rounded-full mb-6"></div>
           <p className="text-gray-500 max-w-2xl mx-auto">
             A continuous path of learning, building, and evolving as a Full Stack Web Developer.

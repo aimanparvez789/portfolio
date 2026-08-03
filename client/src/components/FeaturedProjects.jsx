@@ -23,16 +23,16 @@ const FeaturedProjects = () => {
   }, []);
 
   return (
-    <section id="projects" className="py-24 bg-gray-50/50 dark:bg-slate-900/50">
+    <section id="projects" className="py-16 md:py-24 bg-gray-50/50 dark:bg-slate-900/50">
       <div className="container mx-auto px-6 md:px-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">Featured Projects</h2>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Featured Projects</h2>
           <div className="w-20 h-1.5 bg-highlight mx-auto rounded-full mb-6"></div>
           <p className="text-gray-500 max-w-2xl mx-auto">
             A showcase of my recent and most impactful work. Each project demonstrates my ability to solve real-world problems through code.
@@ -66,7 +66,7 @@ const FeaturedProjects = () => {
                     <img 
                       src={project.image.startsWith('http') ? project.image : `http://localhost:5000${project.image}`} 
                       alt={project.title} 
-                      className="w-full h-[350px] object-cover group-hover:scale-105 transition-transform duration-700"
+                      className="w-full h-[250px] sm:h-[300px] md:h-[350px] object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                     
                     {/* Floating Tech Badges on Image */}
@@ -81,8 +81,8 @@ const FeaturedProjects = () => {
                 </div>
 
                 {/* Content Container */}
-                <div className="w-full lg:w-1/2 space-y-6">
-                  <h3 className="text-3xl font-bold text-gray-900 dark:text-white">
+                <div className="w-full lg:w-1/2 space-y-4 md:space-y-6">
+                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
                     {project.title}
                   </h3>
                   
@@ -106,7 +106,7 @@ const FeaturedProjects = () => {
                     </ul>
                   </div>
 
-                  <div className="flex gap-4 pt-4">
+                  <div className="flex flex-wrap gap-3 md:gap-4 pt-2 md:pt-4">
                     {project.github && (
                       <a 
                         href={project.github}

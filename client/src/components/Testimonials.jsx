@@ -28,7 +28,7 @@ const testimonials = [
 
 const Testimonials = () => {
   return (
-    <section id="testimonials" className="py-24 relative overflow-hidden">
+    <section id="testimonials" className="py-16 md:py-24 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[500px] bg-highlight/5 blur-3xl rounded-full -z-10 pointer-events-none"></div>
       
@@ -38,9 +38,9 @@ const Testimonials = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">Client Feedback</h2>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Client Feedback</h2>
           <div className="w-20 h-1.5 bg-highlight mx-auto rounded-full mb-6"></div>
           <p className="text-gray-500 max-w-2xl mx-auto">
             Don't just take my word for it. Here's what people I've worked with have to say about my work ethic and deliverables.

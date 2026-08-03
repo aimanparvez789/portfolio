@@ -12,16 +12,16 @@ const certifications = [
 
 const EducationCertifications = () => {
   return (
-    <section id="education" className="py-24 bg-gray-50/50 dark:bg-slate-900/50 relative overflow-hidden">
+    <section id="education" className="py-16 md:py-24 bg-gray-50/50 dark:bg-slate-900/50 relative overflow-hidden">
       <div className="container mx-auto px-6 md:px-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">Education & Certifications</h2>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Education & Certifications</h2>
           <div className="w-20 h-1.5 bg-highlight mx-auto rounded-full mb-6"></div>
           <p className="text-gray-500 max-w-2xl mx-auto">
             My academic background and continuous learning achievements that form the foundation of my technical expertise.
@@ -45,12 +45,12 @@ const EducationCertifications = () => {
             <div className="glass p-8 rounded-2xl relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-32 h-32 bg-highlight/10 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
               
-              <div className="flex items-start gap-6">
+              <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
                 <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-highlight to-accent flex items-center justify-center text-white shadow-lg shrink-0">
                   <GraduationCap size={32} />
                 </div>
                 <div>
-                  <h4 className="text-2xl font-bold mb-2">MSc Information Technology</h4>
+                  <h4 className="text-xl md:text-2xl font-bold mb-2">MSc Information Technology</h4>
                   <p className="text-highlight font-semibold mb-4">University of Sargodha</p>
                   <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
                     Graduated with a Master of Science in Information Technology. Developed a strong theoretical and practical understanding of software engineering, database architectures, and modern computing technologies.

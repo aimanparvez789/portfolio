@@ -46,7 +46,7 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
+    <section id="contact" className="py-16 md:py-24 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/10 blur-3xl rounded-full -z-10 pointer-events-none"></div>
 
@@ -56,9 +56,9 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">Get In Touch</h2>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Get In Touch</h2>
           <div className="w-20 h-1.5 bg-highlight mx-auto rounded-full mb-6"></div>
           <p className="text-gray-500 max-w-2xl mx-auto">
             Have a project in mind or want to discuss opportunities? I'd love to hear from you. Fill out the form below or reach out via email.
@@ -75,9 +75,9 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
             className="lg:col-span-2 space-y-8"
           >
-            <div className="glass p-8 rounded-2xl h-full flex flex-col justify-between">
+            <div className="glass p-6 md:p-8 rounded-2xl h-full flex flex-col justify-between">
               <div>
-                <h3 className="text-2xl font-bold mb-8">Contact Information</h3>
+                <h3 className="text-xl md:text-2xl font-bold mb-8">Contact Information</h3>
                 
                 <div className="space-y-6">
                   {contactInfo.map((info, index) => (
@@ -120,8 +120,8 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
             className="lg:col-span-3"
           >
-            <div className="glass p-8 md:p-10 rounded-2xl">
-              <h3 className="text-2xl font-bold mb-8">Send me a message</h3>
+            <div className="glass p-6 md:p-10 rounded-2xl">
+              <h3 className="text-xl md:text-2xl font-bold mb-8">Send me a message</h3>
               
               {error && (
                 <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-sm font-medium">

@@ -56,16 +56,16 @@ const Counter = ({ from, to, duration, suffix = '' }) => {
 
 const About = () => {
   return (
-    <section id="about" className="py-24 relative">
+    <section id="about" className="py-16 md:py-24 relative">
       <div className="container mx-auto px-6 md:px-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">About Me</h2>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">About Me</h2>
           <div className="w-20 h-1.5 bg-highlight mx-auto rounded-full"></div>
         </motion.div>
 
@@ -99,7 +99,7 @@ const About = () => {
             </ul>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mt-8 lg:mt-0">
             {stats.map((stat, index) => (
               <motion.div
                 key={index}
