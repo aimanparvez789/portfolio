@@ -51,7 +51,7 @@ const EducationCertifications = () => {
                 </div>
                 <div>
                   <h4 className="text-2xl font-bold mb-2">MSc Information Technology</h4>
-                  <p className="text-highlight font-semibold mb-4">University / Institution Name</p>
+                  <p className="text-highlight font-semibold mb-4">University of Sargodha</p>
                   <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
                     Graduated with a Master of Science in Information Technology. Developed a strong theoretical and practical understanding of software engineering, database architectures, and modern computing technologies.
                   </p>

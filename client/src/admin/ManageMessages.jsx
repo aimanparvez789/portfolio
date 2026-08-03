@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Mail, Reply, CheckCircle, Clock, Send, Trash2 } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 const ManageMessages = () => {
   const [messages, setMessages] = useState([]);

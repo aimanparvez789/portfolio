@@ -52,7 +52,7 @@ const SkillBar = ({ skill, index }) => (
     <div className="flex justify-between items-center mb-1">
       <div className="flex items-center gap-2">
         <skill.icon className={`text-xl ${skill.color}`} />
-        <span className="font-medium text-sm">{skill.name}</span>
+        <span className="font-medium text-sm text-white">{skill.name}</span>
       </div>
       <span className="text-xs text-gray-500">{skill.level}%</span>
     </div>

@@ -93,7 +93,7 @@ const FeaturedProjects = () => {
                   </div>
 
                   <div>
-                    <h4 className="font-semibold mb-3 flex items-center gap-2">
+                    <h4 className="font-semibold mb-3 flex items-center gap-2 text-white">
                       <Sparkles size={16} className="text-accent" /> Key Features
                     </h4>
                     <ul className="grid grid-cols-2 gap-2">

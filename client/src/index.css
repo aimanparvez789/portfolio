@@ -1,22 +1,58 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *)); /* Forces dark mode to only apply if .dark class is present, which we will never add */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary: #2D3748;
-  --color-secondary: #4A5568;
-  --color-accent: #FFB5A7; /* Pastel Peach/Pink */
-  --color-highlight: #A9DEF9; /* Pastel Blue */
-  --color-bg-light: #FDFBF7; /* Soft Pastel Cream */
-  --color-text-light: #2D3748;
+  /* Override default Tailwind colors to match user requested hex codes EXACTLY */
+  
+  /* Text & Headings */
+  --color-white: #F8FAFC;
+  --color-slate-50: #F8FAFC;
+  --color-slate-100: #F8FAFC;
+  --color-slate-200: #F8FAFC;
+  
+  /* Muted Text (Default grays mapped to high-contrast slate-400 equivalent #94A3B8) */
+  --color-gray-300: #E2E8F0; /* High contrast light text */
+  --color-gray-400: #CBD5E1; 
+  --color-gray-500: #94A3B8; /* Muted Text */
+  --color-gray-600: #94A3B8;
+  --color-gray-700: #E2E8F0; /* Light gray for higher readability */
+  --color-gray-800: #F8FAFC; 
+  --color-gray-900: #F8FAFC; 
+  
+  --color-slate-300: #E2E8F0; /* High contrast light text */
+  --color-slate-400: #CBD5E1;
+  --color-slate-500: #94A3B8;
+  --color-slate-600: #94A3B8;
+
+  /* Backgrounds */
+  --color-slate-900: #0B1120; /* Deep Navy Background */
+  --color-gray-900: #0B1120; /* Section Background */
+  --color-slate-800: #1E293B; /* Surface/Cards */
+  
+  /* Borders (Keep dark/subtle) */
+  --color-gray-200: #1E293B; 
+  --color-gray-700: #1E293B;
+  --color-slate-700: #1E293B;
+  --color-slate-800: #1E293B;
+
+  /* Buttons & Highlights (Futuristic Indigo + Pink) */
+  --color-primary: #6366F1; /* Indigo */
+  --color-secondary: #EC4899; /* Pink */
+  --color-highlight: #6366F1; 
+  --color-accent: #EC4899; 
+  
+  /* Success */
+  --color-green-500: #22C55E;
   
   --font-sans: 'Inter', system-ui, sans-serif;
 }
 
 @layer base {
   :root {
-    --background: var(--color-bg-light);
-    --foreground: var(--color-text-light);
+    color-scheme: dark;
+    --background: #0B1120;
+    --foreground: #F8FAFC;
   }
 
   body {
@@ -24,15 +60,23 @@
     color: var(--foreground);
     font-family: var(--font-sans);
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #F8FAFC !important;
+  }
+  
+  p, span, li, label {
+    color: #94A3B8;
+  }
 }
 
 @layer utilities {
   .glass {
-    @apply bg-white/40 backdrop-blur-md border border-white/60 shadow-xl;
+    @apply bg-[#1E293B] backdrop-blur-md border border-[#312e81] shadow-xl;
   }
   
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#A9DEF9] to-[#FFB5A7];
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#6366F1] to-[#EC4899];
   }
 }
 
@@ -41,12 +85,12 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #0B1120;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E2E8F0;
+  background: #1E293B;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-highlight);
+  background: #6366F1;
 }

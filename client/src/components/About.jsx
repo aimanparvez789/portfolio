@@ -77,7 +77,7 @@ const About = () => {
             transition={{ duration: 0.6 }}
             className="space-y-6"
           >
-            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+            <p className="text-lg text-gray-400 dark:text-gray-400 font-light leading-relaxed">
               I am a dedicated developer with a strong foundation in Information Technology. My journey in tech is driven by a profound passion for creating intuitive, dynamic, and impactful web experiences.
             </p>
             <ul className="space-y-4">
@@ -93,7 +93,7 @@ const About = () => {
                   <div className="p-2 rounded-full bg-highlight/10 text-highlight">
                     <trait.icon size={20} />
                   </div>
-                  <span className="text-gray-700 dark:text-gray-200 font-medium">{trait.text}</span>
+                  <span className="text-white font-medium">{trait.text}</span>
                 </motion.li>
               ))}
             </ul>

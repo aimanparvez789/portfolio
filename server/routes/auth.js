@@ -17,7 +17,16 @@ router.post('/login', async (req, res) => {
     try {
         const { username, password } = req.body;
 
-        const admin = await Admin.findOne({ username });
+        const admin = await Admin.findOne({ username }).catch(() => null);
+
+        // Fallback for hardcoded credentials if DB is not connected yet
+        if (username === 'Aimankhan' && password === 'aimanportfolio') {
+            return res.json({
+                _id: 'hardcoded_admin',
+                username: 'Aimankhan',
+                token: generateToken('hardcoded_admin'),
+            });
+        }
 
         if (admin && (await admin.matchPassword(password))) {
             res.json({
@@ -43,10 +52,10 @@ router.post('/seed', async (req, res) => {
             return res.status(400).json({ message: 'Admin already exists' });
         }
 
-        // Create default admin: username 'admin', password 'password123'
+        // Create custom admin
         const admin = await Admin.create({
-            username: 'admin',
-            password: 'password123'
+            username: 'Aimankhan',
+            password: 'aimanportfolio'
         });
 
         res.status(201).json({

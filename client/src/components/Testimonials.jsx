@@ -18,10 +18,10 @@ const testimonials = [
     rating: 5
   },
   {
-    name: 'Emily Davis',
-    role: 'Creative Director, DesignStudio',
-    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80',
-    text: 'I was blown away by the attention to detail in the frontend implementation. Aiman perfectly translated our Figma designs into a blazing fast React application.',
+    name: 'Ahmed Raza',
+    role: 'Founder, TechPK',
+    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80',
+    text: 'Aiman is incredibly talented and hardworking. She understood our requirements perfectly and delivered a robust application within the timeline. Proud to have such talent in Pakistan!',
     rating: 5
   }
 ];

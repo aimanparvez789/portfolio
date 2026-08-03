@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Code2, Database, Layout, Server, ChevronRight, Download, Send } from 'lucide-react';
+import { Code2, Database, Layout, Server, ChevronRight, Send } from 'lucide-react';
 
 const floatingIcons = [
   { Icon: Code2, color: 'text-blue-500', delay: 0, x: -80, y: -40 },

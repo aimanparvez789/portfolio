@@ -2,7 +2,6 @@ import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, CheckCircle } from 'lucide-react';
 import { FaLinkedin, FaGithub } from 'react-icons/fa';
-import emailjs from '@emailjs/browser';
 
 import axios from 'axios';
 
