@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
-import { LayoutDashboard, MessageSquare, LogOut, Home } from 'lucide-react';
+import { LayoutDashboard, MessageSquare, LogOut, Home, User } from 'lucide-react';
 
 const DashboardLayout = () => {
   const navigate = useNavigate();
@@ -21,6 +21,7 @@ const DashboardLayout = () => {
   const navItems = [
     { name: 'Projects', path: '/admin/projects', icon: LayoutDashboard },
     { name: 'Messages', path: '/admin/messages', icon: MessageSquare },
+    { name: 'Profile', path: '/admin/profile', icon: User },
   ];
 
   return (

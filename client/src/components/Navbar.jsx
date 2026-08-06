@@ -5,6 +5,7 @@ import { Menu, X, Download } from 'lucide-react';
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   const navLinks = [
     { name: 'About', href: '#about' },
@@ -20,6 +21,12 @@ const Navbar = () => {
       setIsScrolled(window.scrollY > 50);
     };
     window.addEventListener('scroll', handleScroll);
+    
+    // Check if admin is logged in
+    if (localStorage.getItem('adminToken')) {
+      setIsAdmin(true);
+    }
+    
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -54,6 +61,14 @@ const Navbar = () => {
           </ul>
 
           <div className="flex items-center space-x-4 ml-4 pl-4 border-l border-gray-300">
+            {isAdmin && (
+              <a
+                href="/admin"
+                className="flex items-center gap-2 bg-gradient-to-r from-gray-800 to-gray-900 text-white px-4 py-2 rounded-full font-medium shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
+              >
+                <span>Dashboard</span>
+              </a>
+            )}
             <a
               href="/Aiman_Parvez_Resume.pdf"
               target="_blank"
@@ -98,7 +113,15 @@ const Navbar = () => {
                   </a>
                 </li>
               ))}
-              <li className="pt-4 border-t border-white/40">
+              <li className="pt-4 border-t border-white/40 flex flex-col gap-3">
+                {isAdmin && (
+                  <a
+                    href="/admin"
+                    className="flex justify-center items-center gap-2 bg-gradient-to-r from-gray-800 to-gray-900 text-white px-4 py-3 rounded-full font-medium"
+                  >
+                    <span>View Dashboard</span>
+                  </a>
+                )}
                 <a
                   href="/Aiman_Parvez_Resume.pdf"
                   target="_blank"

@@ -97,4 +97,34 @@ router.delete('/:id', protect, async (req, res) => {
     }
 });
 
+// @route   PUT /api/projects/:id
+// @desc    Update a project
+// @access  Private
+router.put('/:id', protect, upload.single('image'), async (req, res) => {
+    try {
+        const { title, description, tech, features, github, demo } = req.body;
+        const project = await Project.findById(req.params.id);
+
+        if (project) {
+            project.title = title || project.title;
+            project.description = description || project.description;
+            project.tech = tech ? JSON.parse(tech) : project.tech;
+            project.features = features ? JSON.parse(features) : project.features;
+            project.github = github !== undefined ? github : project.github;
+            project.demo = demo !== undefined ? demo : project.demo;
+
+            if (req.file) {
+                project.image = `/${req.file.path.replace(/\\/g, '/')}`;
+            }
+
+            const updatedProject = await project.save();
+            res.json(updatedProject);
+        } else {
+            res.status(404).json({ message: 'Project not found' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Server error', error: error.message });
+    }
+});
+
 module.exports = router;

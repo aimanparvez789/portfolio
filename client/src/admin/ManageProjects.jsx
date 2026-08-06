@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Plus, Trash2, Link as LinkIcon } from 'lucide-react';
+import { Plus, Trash2, Link as LinkIcon, Edit2 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
 const ManageProjects = () => {
   const [projects, setProjects] = useState([]);
   const [isAdding, setIsAdding] = useState(false);
+  const [editingId, setEditingId] = useState(null);
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -44,6 +45,28 @@ const ManageProjects = () => {
     }
   };
 
+  const handleEditClick = (project) => {
+    setIsAdding(true);
+    setEditingId(project._id);
+    setFormData({
+      title: project.title,
+      description: project.description,
+      tech: project.tech.join(', '),
+      features: project.features.join(', '),
+      github: project.github || '',
+      demo: project.demo || ''
+    });
+    setImageFile(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCancel = () => {
+    setIsAdding(false);
+    setEditingId(null);
+    setFormData({ title: '', description: '', tech: '', features: '', github: '', demo: '' });
+    setImageFile(null);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -64,16 +87,23 @@ const ManageProjects = () => {
         data.append('image', imageFile);
       }
 
-      await axios.post('http://localhost:5000/api/projects', data, {
-        headers: { 
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'multipart/form-data'
-        }
-      });
+      if (editingId) {
+        await axios.put(`http://localhost:5000/api/projects/${editingId}`, data, {
+          headers: { 
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'multipart/form-data'
+          }
+        });
+      } else {
+        await axios.post('http://localhost:5000/api/projects', data, {
+          headers: { 
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'multipart/form-data'
+          }
+        });
+      }
 
-      setIsAdding(false);
-      setFormData({ title: '', description: '', tech: '', features: '', github: '', demo: '' });
-      setImageFile(null);
+      handleCancel();
       fetchProjects();
     } catch (error) {
       console.error('Error adding project:', error);
@@ -86,7 +116,7 @@ const ManageProjects = () => {
       <div className="flex justify-between items-center">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Projects</h1>
         <button
-          onClick={() => setIsAdding(!isAdding)}
+          onClick={() => isAdding ? handleCancel() : setIsAdding(true)}
           className="flex items-center gap-2 px-4 py-2 bg-highlight text-white rounded-xl hover:bg-highlight/90 transition-all font-medium"
         >
           <Plus size={20} />
@@ -100,14 +130,16 @@ const ManageProjects = () => {
           animate={{ opacity: 1, height: 'auto' }}
           className="glass p-6 rounded-2xl"
         >
-          <h2 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">Add New Project</h2>
+          <h2 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
+            {editingId ? 'Edit Project' : 'Add New Project'}
+          </h2>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <input type="text" placeholder="Title" required
                 value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})}
                 className="w-full px-4 py-2 rounded-xl bg-white/50 dark:bg-slate-800 border border-gray-300 dark:border-gray-700 outline-none focus:border-highlight" />
               
-              <input type="file" accept="image/*" required
+              <input type="file" accept="image/*" required={!editingId}
                 onChange={e => setImageFile(e.target.files[0])}
                 className="w-full px-4 py-2 rounded-xl bg-white/50 dark:bg-slate-800 border border-gray-300 dark:border-gray-700 outline-none focus:border-highlight" />
               
@@ -133,7 +165,7 @@ const ManageProjects = () => {
               className="w-full px-4 py-2 rounded-xl bg-white/50 dark:bg-slate-800 border border-gray-300 dark:border-gray-700 outline-none focus:border-highlight"></textarea>
             
             <button type="submit" className="px-6 py-2 bg-gradient-to-r from-highlight to-accent text-white rounded-xl font-bold hover:shadow-lg transition-all">
-              Save Project
+              {editingId ? 'Update Project' : 'Save Project'}
             </button>
           </form>
         </motion.div>
@@ -151,9 +183,14 @@ const ManageProjects = () => {
                   {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-gray-900 dark:hover:text-white"><FaGithub size={18} /></a>}
                   {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-highlight"><LinkIcon size={18} /></a>}
                 </div>
-                <button onClick={() => handleDelete(project._id)} className="text-red-500 hover:text-red-700 bg-red-500/10 p-2 rounded-lg transition-colors">
-                  <Trash2 size={18} />
-                </button>
+                <div className="flex gap-2">
+                  <button onClick={() => handleEditClick(project)} className="text-blue-500 hover:text-blue-700 bg-blue-500/10 p-2 rounded-lg transition-colors">
+                    <Edit2 size={18} />
+                  </button>
+                  <button onClick={() => handleDelete(project._id)} className="text-red-500 hover:text-red-700 bg-red-500/10 p-2 rounded-lg transition-colors">
+                    <Trash2 size={18} />
+                  </button>
+                </div>
               </div>
             </div>
           </div>

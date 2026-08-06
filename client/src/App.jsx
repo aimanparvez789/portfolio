@@ -5,6 +5,7 @@ import AdminLogin from './admin/AdminLogin';
 import DashboardLayout from './admin/DashboardLayout';
 import ManageProjects from './admin/ManageProjects';
 import ManageMessages from './admin/ManageMessages';
+import AdminProfile from './admin/AdminProfile';
 
 function App() {
   const [backendStatus, setBackendStatus] = useState(null);
@@ -39,6 +40,7 @@ function App() {
         <Route path="/admin" element={<DashboardLayout />}>
           <Route path="projects" element={<ManageProjects />} />
           <Route path="messages" element={<ManageMessages />} />
+          <Route path="profile" element={<AdminProfile />} />
           <Route index element={<ManageProjects />} />
         </Route>
       </Routes>

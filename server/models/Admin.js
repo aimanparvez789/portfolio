@@ -10,6 +10,18 @@ const AdminSchema = new mongoose.Schema({
     password: {
         type: String,
         required: true
+    },
+    name: {
+        type: String,
+        default: 'Admin'
+    },
+    email: {
+        type: String,
+        default: ''
+    },
+    bio: {
+        type: String,
+        default: ''
     }
 }, { timestamps: true });
 

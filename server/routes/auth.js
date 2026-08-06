@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 const Admin = require('../models/Admin');
+const { protect } = require('../middleware/auth');
 
 // Generate JWT
 const generateToken = (id) => {
@@ -17,10 +18,25 @@ router.post('/login', async (req, res) => {
     try {
         const { username, password } = req.body;
 
-        const admin = await Admin.findOne({ username }).catch(() => null);
+        let admin = await Admin.findOne({ username }).catch(() => null);
 
-        // Fallback for hardcoded credentials if DB is not connected yet
-        if (username === 'Aimankhan' && password === 'aimanportfolio') {
+        // Auto-seed default admin if database is empty and credentials match default
+        if (!admin) {
+            try {
+                const adminCount = await Admin.countDocuments();
+                if (adminCount === 0 && username === 'Aimankhan' && password === 'aimanportfolio') {
+                    admin = await Admin.create({
+                        username: 'Aimankhan',
+                        password: 'aimanportfolio'
+                    });
+                }
+            } catch (err) {
+                console.error('Failed to auto-seed admin:', err.message);
+            }
+        }
+
+        // Fallback for hardcoded credentials if DB is not connected/accessible
+        if (!admin && username === 'Aimankhan' && password === 'aimanportfolio') {
             return res.json({
                 _id: 'hardcoded_admin',
                 username: 'Aimankhan',
@@ -62,6 +78,57 @@ router.post('/seed', async (req, res) => {
             message: 'Admin created successfully. Please login and delete this route in production.',
             username: admin.username
         });
+    } catch (error) {
+        res.status(500).json({ message: 'Server error', error: error.message });
+    }
+});
+
+// @route   GET /api/auth/profile
+// @desc    Get admin profile
+// @access  Private
+router.get('/profile', protect, async (req, res) => {
+    try {
+        const admin = await Admin.findById(req.admin.id).select('-password');
+        if (admin) {
+            res.json(admin);
+        } else {
+            res.status(404).json({ message: 'Admin not found' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Server error', error: error.message });
+    }
+});
+
+// @route   PUT /api/auth/profile
+// @desc    Update admin profile
+// @access  Private
+router.put('/profile', protect, async (req, res) => {
+    try {
+        const admin = await Admin.findById(req.admin.id);
+
+        if (admin) {
+            admin.username = req.body.username || admin.username;
+            admin.name = req.body.name || admin.name;
+            admin.email = req.body.email || admin.email;
+            admin.bio = req.body.bio || admin.bio;
+
+            if (req.body.password) {
+                admin.password = req.body.password;
+            }
+
+            const updatedAdmin = await admin.save();
+
+            res.json({
+                _id: updatedAdmin._id,
+                username: updatedAdmin.username,
+                name: updatedAdmin.name,
+                email: updatedAdmin.email,
+                bio: updatedAdmin.bio,
+                token: generateToken(updatedAdmin._id),
+            });
+        } else {
+            res.status(404).json({ message: 'Admin not found' });
+        }
     } catch (error) {
         res.status(500).json({ message: 'Server error', error: error.message });
     }
