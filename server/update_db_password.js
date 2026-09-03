@@ -4,10 +4,7 @@ const Admin = require('./models/Admin');
 
 const update = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true
-    });
+    await mongoose.connect(process.env.MONGO_URI);
     console.log('Connected to MongoDB');
     
     const admin = await Admin.findOne({ username: 'Aimankhan' });
