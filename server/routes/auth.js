@@ -24,10 +24,10 @@ router.post('/login', async (req, res) => {
         if (!admin) {
             try {
                 const adminCount = await Admin.countDocuments();
-                if (adminCount === 0 && username === 'Aimankhan' && password === 'aimanportfolio') {
+                if (adminCount === 0 && username === 'Aimankhan' && password === 'aimankhan789') {
                     admin = await Admin.create({
                         username: 'Aimankhan',
-                        password: 'aimanportfolio'
+                        password: 'aimankhan789'
                     });
                 }
             } catch (err) {
@@ -36,7 +36,7 @@ router.post('/login', async (req, res) => {
         }
 
         // Fallback for hardcoded credentials if DB is not connected/accessible
-        if (!admin && username === 'Aimankhan' && password === 'aimanportfolio') {
+        if (!admin && username === 'Aimankhan' && password === 'aimankhan789') {
             return res.json({
                 _id: 'hardcoded_admin',
                 username: 'Aimankhan',
@@ -71,7 +71,7 @@ router.post('/seed', async (req, res) => {
         // Create custom admin
         const admin = await Admin.create({
             username: 'Aimankhan',
-            password: 'aimanportfolio'
+            password: 'aimankhan789'
         });
 
         res.status(201).json({
